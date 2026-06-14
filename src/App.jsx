@@ -84,6 +84,30 @@ function App() {
         </p>
       </header>
 
+      {/* DASHBOARD */}
+
+      <div className="dashboard">
+        <div className="stat-card">
+          <h2>{teams.length}</h2>
+          <p>Teams</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>{matches.length}</h2>
+          <p>Matches</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>{top4.length}</h2>
+          <p>Playoff Teams</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>{completedMatches}</h2>
+          <p>Completed</p>
+        </div>
+      </div>
+
       <div className="section">
         <h2>Enter 8 Teams</h2>
 

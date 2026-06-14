@@ -1,3 +1,53 @@
 body {
   margin: 0;
 }
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: linear-gradient(
+    135deg,
+    #18314f,
+    #10233d
+  );
+
+  padding: 20px;
+  border-radius: 15px;
+
+  text-align: center;
+
+  border: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.1
+  );
+
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card h2 {
+  color: #38bdf8;
+  font-size: 32px;
+  margin: 0;
+}
+
+.stat-card p {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #d1d5db;
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr 1fr;
+  }
+}

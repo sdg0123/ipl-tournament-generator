@@ -1,7 +1,9 @@
+import teamLogos from "../assets/teamLogos";
+
 function PointsTable({ table }) {
   return (
-    <div className="card">
-      <h2>Points Table</h2>
+    <div className="section">
+      <h2>🏏 Points Table</h2>
 
       <table>
         <thead>
@@ -17,7 +19,17 @@ function PointsTable({ table }) {
         <tbody>
           {table.map((team) => (
             <tr key={team.team}>
-              <td>{team.team}</td>
+              <td>
+                <div className="table-team">
+                  <img
+                    src={teamLogos[team.team]}
+                    alt={team.team}
+                    className="table-logo"
+                  />
+                  <span>{team.team}</span>
+                </div>
+              </td>
+
               <td>{team.played}</td>
               <td>{team.won}</td>
               <td>{team.lost}</td>

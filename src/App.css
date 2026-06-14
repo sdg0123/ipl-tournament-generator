@@ -19,21 +19,26 @@ header {
 
 header h1 {
   color: #38bdf8;
+  font-size: 2.5rem;
 }
 
 .section {
-  background: #10233d;
+  background: rgba(16, 35, 61, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
   padding: 20px;
   margin-bottom: 20px;
-  border-radius: 12px;
+  border-radius: 15px;
 }
 
 textarea {
   width: 100%;
   height: 180px;
   padding: 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 15px;
+  border: none;
+  font-size: 15px;
 }
 
 button {
@@ -43,93 +48,34 @@ button {
   padding: 10px 18px;
   border-radius: 8px;
   cursor: pointer;
-}
-
-.match-card {
-  background: #18314f;
-  border-radius: 10px;
-  margin: 12px 0;
-  padding: 15px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.team {
-  width: 40%;
-}
-
-.vs {
-  width: 20%;
-  text-align: center;
-  font-size: 22px;
   font-weight: bold;
-  color: #38bdf8;
+  transition: 0.3s;
 }
 
-.winner {
-  color: #22c55e;
+button:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
 }
 
-.loser {
-  color: #ef4444;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  border: 1px solid #304760;
-  padding: 10px;
-}
-
-.playoff-card {
-  background: #18314f;
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 10px;
-}
-
-.winner {
-  background: #16a34a;
-  padding: 10px;
-  border-radius: 10px;
-}
-
-.loser {
-  background: #dc2626;
-  padding: 10px;
-  border-radius: 10px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  padding: 12px;
-  text-align: center;
-}
-
-tr {
-  border-bottom: 1px solid #333;
-}
+/* MATCH CARDS */
 
 .match-card {
   display: grid;
   grid-template-columns: 1fr 120px 1fr;
   align-items: center;
   gap: 20px;
+
   background: rgba(255,255,255,0.05);
-  border-radius: 12px;
+
+  border-radius: 15px;
   padding: 20px;
   margin-bottom: 15px;
+
+  transition: 0.3s;
+}
+
+.match-card:hover {
+  transform: translateY(-3px);
 }
 
 .team-section {
@@ -141,6 +87,7 @@ tr {
 
 .team-section h3 {
   min-height: 60px;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -150,19 +97,19 @@ tr {
   text-align: center;
   font-size: 28px;
   font-weight: bold;
-  color: cyan;
+  color: #38bdf8;
 }
 
-.champion {
-  margin-top: 30px;
-  background: #16a34a;
-  color: white;
-  text-align: center;
-  padding: 20px;
-  border-radius: 12px;
-  font-size: 30px;
-  font-weight: bold;
+/* TEAM LOGOS */
+
+.team-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 10px;
 }
+
+/* WINNER LOSER */
 
 .winner {
   background: rgba(34, 197, 94, 0.25);
@@ -178,21 +125,29 @@ tr {
   padding: 15px;
 }
 
-.team-section {
-  flex: 1;
+/* TABLE */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
   text-align: center;
+  border: 1px solid #304760;
 }
 
-.winner {
-  background: green !important;
-  color: white !important;
+th {
+  background: #18314f;
 }
 
-.loser {
-  background: red !important;
-  color: white !important;
+tr:hover {
+  background: rgba(255,255,255,0.05);
 }
 
+/* PLAYOFFS */
 
 .playoff-card {
   background: #16213e;
@@ -206,98 +161,32 @@ tr {
   margin: 10px;
 }
 
-.champion-card {
-  margin-top: 30px;
-  text-align: center;
-  background: linear-gradient(
-    135deg,
-    #22c55e,
-    #16a34a
-  );
-  padding: 30px;
-  border-radius: 15px;
-}
-
-.trophy {
-  font-size: 70px;
-  animation: bounce 1s infinite;
-}
-
-@keyframes bounce {
-  0% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.winner {
-  background: rgba(34, 197, 94, 0.25);
-  border: 2px solid #22c55e;
-}
-
-.loser {
-  background: rgba(239, 68, 68, 0.25);
-  border: 2px solid #ef4444;
-}
+/* CHAMPION */
 
 .champion-card {
   margin-top: 30px;
   padding: 40px;
   text-align: center;
   border-radius: 20px;
+
   background: linear-gradient(
     135deg,
     #facc15,
     #f59e0b
   );
+
   color: black;
+
+  box-shadow: 0 0 25px rgba(250, 204, 21, 0.5);
 }
 
-.trophy {
-  font-size: 80px;
-  animation: bounce 1.5s infinite;
+.champion-card h1 {
+  font-size: 3rem;
+  margin: 10px 0;
 }
 
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-15px);
-  }
-}
-
-
-.winner {
-  background: rgba(34, 197, 94, 0.25);
-  border: 2px solid #22c55e;
-}
-
-.loser {
-  background: rgba(239, 68, 68, 0.25);
-  border: 2px solid #ef4444;
-}
-
-.champion-card {
-  margin-top: 30px;
-  padding: 40px;
-  text-align: center;
-  border-radius: 20px;
-  background: linear-gradient(
-    135deg,
-    #facc15,
-    #f59e0b
-  );
-  color: black;
+.champion-card h2 {
+  margin: 0;
 }
 
 .trophy {
@@ -313,4 +202,71 @@ tr {
   50% {
     transform: translateY(-15px);
   }
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  background: #18314f;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-card h2 {
+  margin: 0;
+  color: #38bdf8;
+}
+
+.stat-card p {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .match-card {
+    grid-template-columns: 1fr;
+  }
+
+  .vs {
+    margin: 10px 0;
+  }
+
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .team-logo {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+.table-team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.reset-btn {
+  background: #dc2626;
+}
+
+.reset-btn:hover {
+  background: #b91c1c;
 }

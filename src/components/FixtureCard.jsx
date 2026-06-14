@@ -1,3 +1,5 @@
+import teamLogos from "../assets/teamLogos";
+
 function FixtureCard({ match, onSelectWinner }) {
   return (
     <div className="match-card">
@@ -10,6 +12,12 @@ function FixtureCard({ match, onSelectWinner }) {
             : ""
         }`}
       >
+        <img
+          src={teamLogos[match.team1]}
+          alt={match.team1}
+          className="team-logo"
+        />
+
         <h3>{match.team1}</h3>
 
         {!match.winner && (
@@ -37,6 +45,12 @@ function FixtureCard({ match, onSelectWinner }) {
             : ""
         }`}
       >
+        <img
+          src={teamLogos[match.team2]}
+          alt={match.team2}
+          className="team-logo"
+        />
+
         <h3>{match.team2}</h3>
 
         {!match.winner && (

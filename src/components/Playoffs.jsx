@@ -1,4 +1,5 @@
 import { useState } from "react";
+import teamLogos from "../assets/teamLogos";
 
 function Playoffs({ top4 }) {
   const [q1Winner, setQ1Winner] = useState(null);
@@ -45,14 +46,16 @@ function Playoffs({ top4 }) {
               : ""
           }`}
         >
+          <img
+            src={teamLogos[first]}
+            alt={first}
+            className="team-logo"
+          />
+
           <h3>{first}</h3>
 
           {!q1Winner && (
-            <button
-              onClick={() =>
-                handleQ1Winner(first)
-              }
-            >
+            <button onClick={() => handleQ1Winner(first)}>
               Winner
             </button>
           )}
@@ -69,14 +72,16 @@ function Playoffs({ top4 }) {
               : ""
           }`}
         >
+          <img
+            src={teamLogos[second]}
+            alt={second}
+            className="team-logo"
+          />
+
           <h3>{second}</h3>
 
           {!q1Winner && (
-            <button
-              onClick={() =>
-                handleQ1Winner(second)
-              }
-            >
+            <button onClick={() => handleQ1Winner(second)}>
               Winner
             </button>
           )}
@@ -97,14 +102,16 @@ function Playoffs({ top4 }) {
               : ""
           }`}
         >
+          <img
+            src={teamLogos[third]}
+            alt={third}
+            className="team-logo"
+          />
+
           <h3>{third}</h3>
 
           {!elimWinner && (
-            <button
-              onClick={() =>
-                setElimWinner(third)
-              }
-            >
+            <button onClick={() => setElimWinner(third)}>
               Winner
             </button>
           )}
@@ -121,14 +128,16 @@ function Playoffs({ top4 }) {
               : ""
           }`}
         >
+          <img
+            src={teamLogos[fourth]}
+            alt={fourth}
+            className="team-logo"
+          />
+
           <h3>{fourth}</h3>
 
           {!elimWinner && (
-            <button
-              onClick={() =>
-                setElimWinner(fourth)
-              }
-            >
+            <button onClick={() => setElimWinner(fourth)}>
               Winner
             </button>
           )}
@@ -149,19 +158,21 @@ function Playoffs({ top4 }) {
               : ""
           }`}
         >
+          {q1Loser && (
+            <img
+              src={teamLogos[q1Loser]}
+              alt={q1Loser}
+              className="team-logo"
+            />
+          )}
+
           <h3>{q1Loser || "TBA"}</h3>
 
-          {q1Loser &&
-            elimWinner &&
-            !q2Winner && (
-              <button
-                onClick={() =>
-                  setQ2Winner(q1Loser)
-                }
-              >
-                Winner
-              </button>
-            )}
+          {q1Loser && elimWinner && !q2Winner && (
+            <button onClick={() => setQ2Winner(q1Loser)}>
+              Winner
+            </button>
+          )}
         </div>
 
         <div className="vs">VS</div>
@@ -175,21 +186,21 @@ function Playoffs({ top4 }) {
               : ""
           }`}
         >
+          {elimWinner && (
+            <img
+              src={teamLogos[elimWinner]}
+              alt={elimWinner}
+              className="team-logo"
+            />
+          )}
+
           <h3>{elimWinner || "TBA"}</h3>
 
-          {q1Loser &&
-            elimWinner &&
-            !q2Winner && (
-              <button
-                onClick={() =>
-                  setQ2Winner(
-                    elimWinner
-                  )
-                }
-              >
-                Winner
-              </button>
-            )}
+          {q1Loser && elimWinner && !q2Winner && (
+            <button onClick={() => setQ2Winner(elimWinner)}>
+              Winner
+            </button>
+          )}
         </div>
       </div>
 
@@ -207,21 +218,21 @@ function Playoffs({ top4 }) {
               : ""
           }`}
         >
+          {q1Winner && (
+            <img
+              src={teamLogos[q1Winner]}
+              alt={q1Winner}
+              className="team-logo"
+            />
+          )}
+
           <h3>{q1Winner || "TBA"}</h3>
 
-          {q1Winner &&
-            q2Winner &&
-            !champion && (
-              <button
-                onClick={() =>
-                  setChampion(
-                    q1Winner
-                  )
-                }
-              >
-                Champion
-              </button>
-            )}
+          {q1Winner && q2Winner && !champion && (
+            <button onClick={() => setChampion(q1Winner)}>
+              Champion
+            </button>
+          )}
         </div>
 
         <div className="vs">VS</div>
@@ -235,29 +246,33 @@ function Playoffs({ top4 }) {
               : ""
           }`}
         >
+          {q2Winner && (
+            <img
+              src={teamLogos[q2Winner]}
+              alt={q2Winner}
+              className="team-logo"
+            />
+          )}
+
           <h3>{q2Winner || "TBA"}</h3>
 
-          {q1Winner &&
-            q2Winner &&
-            !champion && (
-              <button
-                onClick={() =>
-                  setChampion(
-                    q2Winner
-                  )
-                }
-              >
-                Champion
-              </button>
-            )}
+          {q1Winner && q2Winner && !champion && (
+            <button onClick={() => setChampion(q2Winner)}>
+              Champion
+            </button>
+          )}
         </div>
       </div>
 
       {champion && (
         <div className="champion-card">
-          <div className="trophy">
-            🏆
-          </div>
+          <div className="trophy">🏆</div>
+
+          <img
+            src={teamLogos[champion]}
+            alt={champion}
+            className="team-logo"
+          />
 
           <h1>{champion}</h1>
 
